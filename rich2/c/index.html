@@ -150,6 +150,13 @@
     .entry { break-inside: avoid; display: block; text-decoration: none; padding: 16px 0 18px; border-bottom: 1px solid var(--rule); }
     .entry__head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
     .appicon { display: inline-block; width: 1.15em; height: 1.15em; border-radius: 22%; vertical-align: -.18em; margin-right: .35em; box-shadow: 0 0 0 1px rgba(127,127,127,.25); }
+    .entry--lead { column-span: all; padding: 10px 0 30px; border-bottom: 2px solid var(--ink); margin-bottom: 8px; }
+    .entry.entry--lead h3 { font-size: clamp(30px, 6.4vw, 46px); }
+    .entry--lead .entry__fig.is-phone { width: clamp(110px, 22vw, 170px); height: auto; aspect-ratio: 780 / 1690; border-radius: 16px; margin-left: 24px; }
+    .entry.entry--lead .entry__catch { font-size: clamp(20px, 4.4vw, 28px); font-weight: 700; letter-spacing: .1em; margin: 14px 0 0; }
+    .entry--lead .entry__catch::before { content: none; }
+    .entry.entry--lead p { font-size: 16px; }
+    .kind--new { color: var(--shu); border-color: var(--shu); }
     .entry h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: .04em; line-height: 1.4; }
     .entry .yomi { font-size: 13px; color: var(--ink-soft); }
     .entry p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.85; }
@@ -274,6 +281,12 @@
       <div class="hashira" aria-hidden="true"><span>tomochi</span><span>小さな不便の索引</span></div>
       <div class="ch-head"><span class="no tate">第四章</span><h2 class="tate" id="ch4-title">小さな<br>不便の索引</h2></div>
       <div class="index reveal">
+        <a class="entry entry--lead" href="https://apps.apple.com/jp/app/rally-studio/id6837868702" target="_blank" rel="noopener">
+          <span class="entry__fig is-phone"><img src="../../rich/img/rally-phone.webp" width="780" height="1690" alt="Rally Studio のトップ画面。「試合を、プレイだけに。」の見出しと、動画を選ぶボタン、編集した動画の一覧" loading="lazy"></span>
+          <div class="entry__head"><h3>Rally Studio</h3><span class="yomi">【らりーすたじお】</span><span class="kind">iOS</span><span class="kind kind--new">新刊</span></div>
+          <p class="entry__catch">試合を、プレイだけに。</p>
+          <p>卓球の試合動画からラリーを見つけて、自動でつなぐiPhoneアプリ。完成した動画は端末に保存できます。</p><span class="more">App Storeで見る</span>
+        </a>
         <a class="entry" href="https://apps.apple.com/jp/app/cutplay/id6836113662" target="_blank" rel="noopener">
           <span class="entry__fig is-phone"><img class="cutplay-screen" src="../../rich/img/cutplay-phone.webp" width="780" height="1691" alt="CutPlay で卓球の試合動画を編集中の画面。倍速再生や分割の操作が並ぶ" loading="lazy"></span>
           <div class="entry__head"><h3><img class="appicon" src="../img/cutplay-icon.webp" width="240" height="240" alt="" loading="lazy">CutPlay</h3><span class="yomi">【かっとぷれい】</span><span class="kind">iOS</span></div>

@@ -176,6 +176,13 @@
     .st__go::after { content: "→"; transition: transform .2s; }
     .st__card:hover .st__go::after { transform: translateX(4px); }
     .appicon { display: inline-block; width: 1.15em; height: 1.15em; border-radius: 22%; vertical-align: -.18em; margin-right: .35em; box-shadow: 0 0 0 1px rgba(127,127,127,.25); }
+    .st__new { font-size: 11px; font-weight: 900; letter-spacing: .08em; padding: 2px 8px; border-radius: 4px; background: #ffb21e; color: #111; }
+    .st--big .st__card { padding: 22px; }
+    .st--big .st__name { font-size: clamp(32px, 7vw, 52px); }
+    .st--big .st__desc { font-size: 16px; }
+    @media (min-width: 640px) { .st--big .st__card { grid-template-columns: 1fr 240px; } }
+    .st--big .st__img.is-phone { width: 150px; height: 300px; }
+    @media (min-width: 640px) { .st--big .st__img.is-phone { width: 170px; height: 340px; } }
     .st__img { border-radius: 4px; overflow: hidden; background: var(--ground); justify-self: start; }
     @media (min-width: 640px) { .st__img { justify-self: end; } }
     .st__img img { width: 100%; }
@@ -255,20 +262,20 @@
           </div>
           <div class="board__cols" aria-hidden="true"><span>種別</span><span>行き先</span></div>
           <ul class="rows" id="rows">
+            <li class="row"><span class="kind" data-c="work">NEW</span><a href="https://apps.apple.com/jp/app/rally-studio/id6837868702" target="_blank" rel="noopener"><span class="dest">Rally Studio</span><span class="note">試合を、プレイだけに。</span></a></li>
             <li class="row"><span class="kind" data-c="book">本</span><a href="https://amzn.asia/d/0fdwCbJb" target="_blank" rel="noopener"><span class="dest">ホームレス大学院生</span><span class="note">398日間、家がなかった。</span></a></li>
             <li class="row"><span class="kind" data-c="book">本</span><a href="https://www.amazon.co.jp/dp/B0HNKJ1YPG?tag=yabo0e-22" target="_blank" rel="noopener"><span class="dest">中の上の人生戦略</span><span class="note">毎日が最高じゃなくていい。</span></a></li>
             <li class="row"><span class="kind" data-c="meet">会</span><a href="https://kintech.connpass.com" target="_blank" rel="noopener"><span class="dest">運動不足解消もくもく会</span><span class="note">50分集中、約15分動く。</span></a></li>
             <li class="row"><span class="kind" data-c="work">iOS</span><a href="https://apps.apple.com/jp/app/cutplay/id6836113662" target="_blank" rel="noopener"><span class="dest">CutPlay</span><span class="note">縦動画を、さくっと編集。</span></a></li>
             <li class="row"><span class="kind" data-c="work">Web</span><a href="https://warikan.tomochi.workers.dev" target="_blank" rel="noopener"><span class="dest">ワリカン</span><span class="note">誰が誰にいくら払うか、すぐ分かる。</span></a></li>
-            <li class="row"><span class="kind" data-c="work">iOS</span><a href="https://apps.apple.com/jp/app/pumpkin/id6504126864" target="_blank" rel="noopener"><span class="dest">Pumpkin</span><span class="note">筋トレを、SNSで続ける。</span></a></li>
           </ul>
-          <p class="ticker" aria-hidden="true"><span>この先、べんりツールズ・ノイズクリーナー・ボルダリング交流会・Classic Ping Pong・卓球戦績メモ の各駅に停まります。</span></p>
+          <p class="ticker" aria-hidden="true"><span>この先、Pumpkin・べんりツールズ・ノイズクリーナー・ボルダリング交流会・Classic Ping Pong・卓球戦績メモ の各駅に停まります。</span></p>
         </section>
       </div>
     </section>
 
     <section class="route wrap" aria-labelledby="route-title">
-      <h2 class="route__title" id="route-title">398日線 路線図 <small>全11駅・乗換2回</small></h2>
+      <h2 class="route__title" id="route-title">398日線 路線図 <small>全12駅・乗換2回</small></h2>
       <div class="track" id="track">
         <div class="track__line" id="line" aria-hidden="true"></div>
         <div class="train" id="train" aria-hidden="true"></div>
@@ -326,13 +333,25 @@
         <p class="transfer" data-c="work">乗換 ─ <b>作品線</b>へ</p>
 
         <div class="seg" id="line-work" data-c="work">
-          <div class="seg__head"><h2>作品をつくる</h2><p>Works Line ・ W01–W08</p></div>
+          <div class="seg__head"><h2>作品をつくる</h2><p>Works Line ・ W01–W09</p></div>
           <ol class="stations">
-            <li class="st" data-no="W01" data-name="CutPlay">
+            <li class="st st--big" data-no="W01" data-name="Rally Studio">
+              <span class="st__dot" aria-hidden="true"></span>
+              <a class="st__card" href="https://apps.apple.com/jp/app/rally-studio/id6837868702" target="_blank" rel="noopener">
+                <div>
+                  <div class="st__meta"><span class="badge"><span>W<small>01</small></span></span><span class="st__kind">iOS</span><span class="st__new">NEW</span></div>
+                  <h3 class="st__name">Rally Studio</h3>
+                  <p class="st__desc">試合を、プレイだけに。卓球の試合動画からラリーを見つけて、自動でつなぐiPhoneアプリ。完成した動画は端末に保存できます。</p>
+                  <span class="st__go">App Storeで見る</span>
+                </div>
+                <div class="st__img is-phone"><img src="../../rich/img/rally-phone.webp" width="780" height="1690" alt="Rally Studio のトップ画面。「試合を、プレイだけに。」の見出しと、動画を選ぶボタン、編集した動画の一覧" loading="lazy"></div>
+              </a>
+            </li>
+            <li class="st" data-no="W02" data-name="CutPlay">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://apps.apple.com/jp/app/cutplay/id6836113662" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>01</small></span></span><span class="st__kind">iOS</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>02</small></span></span><span class="st__kind">iOS</span></div>
                   <h3 class="st__name"><img class="appicon" src="../img/cutplay-icon.webp" width="240" height="240" alt="" loading="lazy">CutPlay</h3>
                   <p class="st__desc">縦動画を、さくっと編集。スマホで撮った縦長の動画を、縦のまま手軽に編集できるiPhoneアプリ。</p>
                   <span class="st__go">App Storeで見る</span>
@@ -340,11 +359,11 @@
                 <div class="st__img is-phone"><img class="cutplay-screen" src="../../rich/img/cutplay-phone.webp" width="780" height="1691" alt="CutPlay で卓球の試合動画を編集中の画面。倍速再生や分割の操作が並ぶ" loading="lazy"></div>
               </a>
             </li>
-            <li class="st" data-no="W02" data-name="ワリカン">
+            <li class="st" data-no="W03" data-name="ワリカン">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://warikan.tomochi.workers.dev" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>02</small></span></span><span class="st__kind">Webアプリ</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>03</small></span></span><span class="st__kind">Webアプリ</span></div>
                   <h3 class="st__name">ワリカン</h3>
                   <p class="st__desc">誰が誰にいくら払うか、すぐ分かる。立て替えを記録するだけで自動で計算。</p>
                   <span class="st__go">使ってみる</span>
@@ -352,11 +371,11 @@
                 <div class="st__img is-phone"><img src="../../rich/img/warikan-phone.webp" width="780" height="1688" alt="ワリカンのトップ画面。「みんなの立て替え、すっきりさせよう。」" loading="lazy"></div>
               </a>
             </li>
-            <li class="st" data-no="W03" data-name="Pumpkin">
+            <li class="st" data-no="W04" data-name="Pumpkin">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://apps.apple.com/jp/app/pumpkin/id6504126864" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>03</small></span></span><span class="st__kind">iOS / Android</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>04</small></span></span><span class="st__kind">iOS / Android</span></div>
                   <h3 class="st__name">Pumpkin</h3>
                   <p class="st__desc">筋トレを、SNSで続ける。筋トレSNS「Pumpkin」のモバイルアプリの開発メンバー。</p>
                   <span class="st__go">App Storeで見る</span>
@@ -364,11 +383,11 @@
                 <div class="st__img is-icon"><img src="../../rich/img/pumpkin-icon.webp" width="480" height="480" alt="Pumpkin のアプリアイコン" loading="lazy"></div>
               </a>
             </li>
-            <li class="st st--small" data-no="W04" data-name="べんりツールズ">
+            <li class="st st--small" data-no="W05" data-name="べんりツールズ">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://tomochi3.github.io/benri/" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>04</small></span></span><span class="st__kind">Webツール</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>05</small></span></span><span class="st__kind">Webツール</span></div>
                   <h3 class="st__name">べんりツールズ</h3>
                   <p class="st__desc">RM換算や日程調整を、すぐ済ませる。</p>
                   <span class="st__go">使ってみる</span>
@@ -376,11 +395,11 @@
                 <div class="st__img is-wide"><img src="../../rich/img/benri-sm.webp" width="800" height="500" alt="べんりツールズのRM換算表" loading="lazy"></div>
               </a>
             </li>
-            <li class="st st--small" data-no="W05" data-name="ノイズクリーナー">
+            <li class="st st--small" data-no="W06" data-name="ノイズクリーナー">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://github.com/tomochi3/cancel_noise" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>05</small></span></span><span class="st__kind">Chrome拡張</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>06</small></span></span><span class="st__kind">Chrome拡張</span></div>
                   <h3 class="st__name">ノイズクリーナー for YouTube</h3>
                   <p class="st__desc">YouTubeの唾の音や「えー」を抑える。</p>
                   <span class="st__go">GitHubで見る</span>
@@ -388,11 +407,11 @@
                 <div class="st__img is-wide"><img src="../../rich/img/cancel_noise-sm.webp" width="800" height="500" alt="ノイズクリーナー for YouTube の設定画面。「唾・口の音を目立たなくする」のスイッチと効き具合のスライダー" loading="lazy"></div>
               </a>
             </li>
-            <li class="st st--small" data-no="W06" data-name="ボルダリング交流会">
+            <li class="st st--small" data-no="W07" data-name="ボルダリング交流会">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://tomochi3.github.io/5Grip/" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>06</small></span></span><span class="st__kind">Webサイト</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>07</small></span></span><span class="st__kind">Webサイト</span></div>
                   <h3 class="st__name">ボルダリング交流会</h3>
                   <p class="st__desc">チームで登って、仲良くなる交流会の告知サイト。</p>
                   <span class="st__go">サイトを開く</span>
@@ -400,11 +419,11 @@
                 <div class="st__img is-wide"><img src="../../rich/img/5grip-sm.webp" width="800" height="500" alt="チーム制ボルダリング交流会の告知ページ" loading="lazy"></div>
               </a>
             </li>
-            <li class="st st--small" data-no="W07" data-name="Classic Ping Pong">
+            <li class="st st--small" data-no="W08" data-name="Classic Ping Pong">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://tomochi3.github.io/pingpong2/" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>07</small></span></span><span class="st__kind">ゲーム</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>08</small></span></span><span class="st__kind">ゲーム</span></div>
                   <h3 class="st__name">Classic Ping Pong</h3>
                   <p class="st__desc">スピンや溜めショットで打ち合えるピンポン。</p>
                   <span class="st__go">遊ぶ</span>
@@ -412,11 +431,11 @@
                 <div class="st__img is-wide"><img src="../../rich/img/pingpong2-sm.webp" width="800" height="500" alt="Classic Ping Pong のタイトル画面" loading="lazy"></div>
               </a>
             </li>
-            <li class="st st--small" data-no="W08" data-name="卓球戦績メモ">
+            <li class="st st--small" data-no="W09" data-name="卓球戦績メモ">
               <span class="st__dot" aria-hidden="true"></span>
               <a class="st__card" href="https://tomochi3.github.io/tt_record/" target="_blank" rel="noopener">
                 <div>
-                  <div class="st__meta"><span class="badge"><span>W<small>08</small></span></span><span class="st__kind">Webアプリ</span></div>
+                  <div class="st__meta"><span class="badge"><span>W<small>09</small></span></span><span class="st__kind">Webアプリ</span></div>
                   <h3 class="st__name">卓球戦績メモ</h3>
                   <p class="st__desc">試合結果を数タップで記録して、相手ごとに振り返る。</p>
                   <span class="st__go">使ってみる</span>
@@ -480,6 +499,7 @@
 
       // 発車標：行き先を順に入れ替える（JavaScript が無いときは最初の4本のまま）
       var all = [
+        ['NEW', 'work', 'Rally Studio', '試合を、プレイだけに。', 'https://apps.apple.com/jp/app/rally-studio/id6837868702'],
         ['本', 'book', 'ホームレス大学院生', '398日間、家がなかった。', 'https://amzn.asia/d/0fdwCbJb'],
         ['本', 'book', '中の上の人生戦略', '毎日が最高じゃなくていい。', 'https://www.amazon.co.jp/dp/B0HNKJ1YPG?tag=yabo0e-22'],
         ['会', 'meet', '運動不足解消もくもく会', '50分集中、約15分動く。', 'https://kintech.connpass.com'],

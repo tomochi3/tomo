@@ -414,6 +414,13 @@
     .app:first-of-type { margin-top: 0; }
     @media (min-width: 900px) { .app { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; } .app--flip .app__media { order: 2; } .app--flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); } }
     .app__media { display: flex; justify-content: center; }
+    .app--hero { padding: clamp(28px, 5.4vw, 72px); background: linear-gradient(140deg, #1d4f9a, #0f2552); color: #fff; }
+    .app--hero .kicker { background: #ffac4d; color: #1b1407; border-color: #1b1407; }
+    .app--hero .lead { color: #dbe5f7; }
+    .app--hero .chips li { border-color: #fff; }
+    .app--hero .chips li span { color: #dbe5f7; }
+    .app--hero .phone { width: min(300px, 70vw); }
+    @media (min-width: 900px) { .app--hero h3 { font-size: clamp(40px, 5.4vw, 66px); } }
     .phone { width: min(250px, 62vw); border: 9px solid #1c1915; border-radius: 38px; overflow: hidden; background: #fff; box-shadow: 0 30px 50px -26px rgba(40, 25, 10, .6); }
     .phone img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; }
     .phone--cutplay img { aspect-ratio: auto; }
@@ -782,7 +789,27 @@
       </div>
 
       <div class="rv">
-        <article class="app" data-tilt aria-labelledby="cp-title">
+        <article class="app app--hero" data-tilt aria-labelledby="rs-title">
+          <div class="app__media">
+            <div class="phone"><img src="img/rally-phone.webp" width="780" height="1690" alt="Rally Studio のトップ画面。「試合を、プレイだけに。」の見出しと、動画を選ぶボタン、編集した動画の一覧" loading="lazy"></div>
+          </div>
+          <div>
+            <p class="kicker">iPhoneアプリ・Rally Studio</p>
+            <h3 id="rs-title"><span class="phrase">試合を、</span><span class="phrase">プレイだけに。</span></h3>
+            <p class="lead"><span class="phrase">卓球の試合動画から</span><span class="phrase">ラリーを見つけて、</span><span class="phrase">自動でつなぎます。</span><span class="phrase">完成した動画は端末に保存できます。</span></p>
+            <ul class="chips">
+              <li>NEW <span>いちばん新しいアプリ</span></li>
+              <li>iOS <span>App Storeで公開中</span></li>
+            </ul>
+            <div class="actions">
+              <a class="btn" href="https://apps.apple.com/jp/app/rally-studio/id6837868702" target="_blank" rel="noopener">App Storeで見る</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="rv">
+        <article class="app app--flip" data-tilt aria-labelledby="cp-title">
           <div class="pong" aria-hidden="true"><i></i></div>
           <div class="app__media">
             <div class="phone phone--cutplay"><img src="img/cutplay-phone.webp" width="780" height="1691" alt="CutPlay で卓球の試合動画を編集中の画面。倍速再生や分割の操作が並ぶ" loading="lazy"></div>
@@ -802,7 +829,7 @@
       </div>
 
       <div class="rv">
-        <article class="app app--flip" data-tilt aria-labelledby="wk-title">
+        <article class="app" data-tilt aria-labelledby="wk-title">
           <div class="app__media">
             <div class="phone"><img src="img/warikan-phone.webp" width="780" height="1688" alt="ワリカンのトップ画面。「みんなの立て替え、すっきりさせよう。」" loading="lazy"></div>
           </div>
@@ -828,7 +855,7 @@
       </div>
 
       <div class="rv">
-        <article class="app" data-tilt aria-labelledby="pk-title">
+        <article class="app app--flip" data-tilt aria-labelledby="pk-title">
           <div class="app__media">
             <img class="pumpkin" src="img/pumpkin-icon.webp" width="480" height="480" alt="Pumpkin のアプリアイコン" loading="lazy">
           </div>
